@@ -1,0 +1,58 @@
+name: Course source and browser tests
+on:
+  push:
+    paths:
+      - 'index.html'
+      - 'app.js'
+      - 'district-sunrise.js'
+      - 'style.css'
+      - 'sw.js'
+      - 'tests/site-smoke.cjs'
+      - 'tests/browser-smoke.cjs'
+      - '.github/workflows/course-smoke.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'app.js'
+      - 'district-sunrise.js'
+      - 'style.css'
+      - 'sw.js'
+      - 'tests/site-smoke.cjs'
+      - 'tests/browser-smoke.cjs'
+      - '.github/workflows/course-smoke.yml'
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate JavaScript syntax
+        run: |
+          node --check app.js
+          node --check district-sunrise.js
+          node --check sw.js
+      - name: Validate course structure
+        run: node tests/site-smoke.cjs
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Run Chromium browser tests
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/jyotisha-http.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:8765/index.html > /dev/null && break
+            sleep 1
+          done
+          node tests/browser-smoke.cjs
+      - name: Upload browser diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-test-diagnostics
+          path: |
+            test-results/
+            /tmp/jyotisha-http.log
+          if-no-files-found: ignore
