@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const CACHE_PREFIX = 'jyotisha-darshan:' + scope + ':';
-const CACHE = CACHE_PREFIX + 'v82';
+const CACHE = CACHE_PREFIX + 'v83';
 const chapterShells = new Set([scope, new URL('index.html', scope).href, new URL('about.html', scope).href, new URL('copyright.html', scope).href]);
 const offlineAssets = new Set([
   'style.css',
@@ -10,7 +10,10 @@ const offlineAssets = new Set([
   'home-tools.js',
   'manifest.webmanifest',
   'icon.svg',
-  'lok-pokhrel.jpg'
+  'lok-pokhrel.jpg',
+  'site-search.js',
+  'search-index.ne.json',
+  'search-index.en.json'
 ].map(path => new URL(path, scope).href));
 
 self.addEventListener('install', event => {
