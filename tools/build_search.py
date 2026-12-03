@@ -70,7 +70,8 @@ def page_blocks(path, sec2ch, titles, lang):
         for p in [el] + list(el.parents):
             if getattr(p, 'get', None) and p.get('id'):
                 anchor = p['id']; break
-        if name == 'index.html' and sid in sec2ch:
+        tiles = any(getattr(a, 'name', None) == 'div' and 'cards' in (a.get('class') or []) and a.parent is not None and a.parent.get('id') == 'pathshala' for a in el.parents)
+        if name == 'index.html' and sid in sec2ch and not tiles:
             ch = sec2ch[sid]
             url = f'index.html?chapter={ch}' + (f'#{anchor}' if anchor else '')
             num = str(ch) if lang == 'en' else str(ch).translate(str.maketrans('0123456789', '०१२३४५६७८९'))

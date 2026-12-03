@@ -266,7 +266,7 @@
     const blocks = pageBlocks().filter(visible);
     const items = blocks.filter(el => findIn(normMap(el.textContent).s, p.ns).length);
     P = { items, i: -1, ns: p.ns, q: p.q };
-    if (!items.length) return;
+    if (!items.length) { open(p.q); return; }
     let start = items.findIndex(el => normMap(el.textContent).s.startsWith(p.key));
     if (start < 0) start = items.findIndex(el => normMap(el.textContent).s.includes(p.key.slice(0, 30)));
     go(start < 0 ? 0 : start);
