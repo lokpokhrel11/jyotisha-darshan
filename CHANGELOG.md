@@ -1,3 +1,9 @@
+# Privacy and fonts (6 December 2026)
+
+- Fonts are served from the site (`fonts/`, same families and weights, SIL Open Font License); pages no longer contact Google Fonts. Service worker cache v84.
+- Privacy page (Nepali and English): new section on Kundali Kaksha and its optional photo reading; the fonts note updated. Same text as the public preview.
+- संख्या spelt सङ्ख्या throughout, matching the shared glossary; search index rebuilt.
+
 # Chapter study guides
 
 - Added chapter outcomes linked directly to practice and assessment.

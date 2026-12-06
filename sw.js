@@ -1,9 +1,10 @@
 const scope = self.registration.scope;
 const CACHE_PREFIX = 'jyotisha-darshan:' + scope + ':';
-const CACHE = CACHE_PREFIX + 'v83';
+const CACHE = CACHE_PREFIX + 'v84';
 const chapterShells = new Set([scope, new URL('index.html', scope).href, new URL('about.html', scope).href, new URL('copyright.html', scope).href]);
 const offlineAssets = new Set([
   'style.css',
+  'fonts/fonts.css',
   'app.js',
   'district-sunrise.js',
   'nakshatra-data.js',
