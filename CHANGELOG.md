@@ -1,3 +1,7 @@
+# Lesson examples (6 December 2026)
+
+- Chapters 2, 4 and 5 (both editions) link to an invented example chart in Kundali Kaksha (`?example=`).
+
 # Privacy and fonts (6 December 2026)
 
 - Fonts are served from the site (`fonts/`, same families and weights, SIL Open Font License); pages no longer contact Google Fonts. Service worker cache v84.
