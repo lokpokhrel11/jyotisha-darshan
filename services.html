@@ -42,7 +42,7 @@
 <header class="site-header"><a class="brand" href="index.html#home"><span class="brandmark mark-svg"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 4 L36 20 L20 36 L4 20 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="3.2" fill="currentColor"/></svg></span><span><strong>ज्योतिष दर्शन</strong><small>लोक पोखरेल · ज्योतिष</small></span></a><a class="lang-switch" href="en/services.html" lang="en" hreflang="en">English</a><button class="menu" id="menu" aria-label="विषय सूची खोल्नुहोस्" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> <span>विषयहरू</span></button><nav id="nav" aria-label="मुख्य नेभिगेसन"><a href="index.html#home">गृहपृष्ठ</a><a href="index.html#dashboard">अध्ययन कक्ष</a><a href="index.html?chapter=1">पाठहरू</a><a href="akshara-chakra.html">अक्षरचक्र</a><a href="course.html">अध्ययन योजना</a><a href="kundali-kaksha.html">कुण्डली कक्ष</a><a href="about.html">परिचय</a><a href="services.html" aria-current="page">सेवा र शुल्क</a></nav><button type="button" id="themeToggle" class="theme-toggle" aria-label="अँध्यारो रूप प्रयोग गर्नुहोस्" aria-pressed="false" title="उज्यालो / अँध्यारो रूप">☾</button></header><main id="main-content" class="svc-page" tabindex="-1">
 <h1>सेवा र शुल्क</h1>
 <p class="svc-lead">पाठ्यक्रम सदस्यता, १२ हप्ताको गुरुकुल समूह र व्यक्तिगत कुण्डली सेवाका सुरुवाती दर।</p>
-<p class="svc-notice"><strong>१ जनवरी २०२७ देखि लागू हुने सुरुवाती दर।</strong> सदस्यता, सेवा बुकिङ र भुक्तानी यही मितिदेखि सुरु हुनेछन्। पहिलो वर्षको अनुभवका आधारमा दर पुनरावलोकन गर्न सकिन्छ।</p>
+<p class="svc-notice"><strong>सुरुवाती दर।</strong> सदस्यता, सेवा बुकिङ र भुक्तानी अझै खुलेका छैनन्। पर्याप्त चासो आएपछि प्रत्येक सेवा खुल्नेछ; चासो जनाउन तलको सम्पर्क ठेगानामा लेख्नुहोस्। पहिलो वर्षको अनुभवका आधारमा दर पुनरावलोकन गर्न सकिन्छ।</p>
 <div class="svc-jump" role="navigation" aria-label="यस पृष्ठका खण्ड"><a href="#about">परिचय</a><a href="#pricing">शुल्क</a><a href="#methods">भुक्तानीका माध्यम</a><a href="#how">कसरी बुक गर्ने</a></div>
 
 <div class="svc-sec" role="region" id="about" aria-labelledby="about-h">
@@ -158,8 +158,8 @@ toggle.addEventListener('click',()=>{const t=document.documentElement.dataset.th
   }
   document.querySelectorAll('.svc-region button').forEach(b => b.addEventListener('click', () => render(b.dataset.r)));
   if (LINKS.qr) { const q = document.getElementById('svc-qr'); q.src = LINKS.qr; q.hidden = false; }
-  document.getElementById('svc-npr-btn').innerHTML = btn(LINKS.form || 'intake.html', 'फारम र भुक्तानी प्रमाण पठाउनुहोस्', true) || `<p class="note">जातक विवरण फारम १ जनवरी २०२७ देखि खुल्छ।</p>`;
-  document.getElementById('svc-form-btn').innerHTML = btn(LINKS.form || 'intake.html', 'जातक विवरण फारम भर्नुहोस्', true) || `<p class="note">जातक विवरण फारम १ जनवरी २०२७ देखि खुल्छ।</p>`;
+  document.getElementById('svc-npr-btn').innerHTML = btn(LINKS.form || 'intake.html', 'फारम र भुक्तानी प्रमाण पठाउनुहोस्', true) || `<p class="note">जातक विवरण फारम बुकिङ खुलेपछि उपलब्ध हुन्छ।</p>`;
+  document.getElementById('svc-form-btn').innerHTML = btn(LINKS.form || 'intake.html', 'जातक विवरण फारम भर्नुहोस्', true) || `<p class="note">जातक विवरण फारम बुकिङ खुलेपछि उपलब्ध हुन्छ।</p>`;
   let start = 'west';
   try { start = localStorage.getItem('jd-region') || 'west'; } catch (e) {}
   render(['np', 'gulf', 'west'].includes(start) ? start : 'west');
