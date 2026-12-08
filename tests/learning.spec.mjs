@@ -62,9 +62,9 @@ for (const width of [320, 375, 430, 768]) {
 
 
 for (const width of [320, 375, 430, 768]) {
-  test(`Mobile ${width}px: chapters 9–13 have no document overflow or stacked sticky navigation`, async ({ page }) => {
+  test(`Mobile ${width}px: chapters 9–14 have no document overflow or stacked sticky navigation`, async ({ page }) => {
     await page.setViewportSize({ width, height: 780 });
-    for (let n = 9; n <= 13; n++) {
+    for (let n = 9; n <= 14; n++) {
       await page.goto(chapter(n));
       await expect(page.locator(`#chapter${n}`)).toBeVisible();
       const audit = await page.evaluate(() => {
@@ -496,7 +496,7 @@ test('Chapters 8 and 9: previous-next chapter arrows and redesigned quiz', async
 
 
 test('All chapters: chapter navigation links resolve to existing chapter destinations', async ({ page }) => {
-  for (let n = 1; n <= 13; n++) {
+  for (let n = 1; n <= 14; n++) {
     await page.goto(chapter(n));
     await expect(page.locator('main')).toBeVisible();
     const nav = page.locator('main > .chapter-bottom-nav');
@@ -508,7 +508,7 @@ test('All chapters: chapter navigation links resolve to existing chapter destina
       const href = await links.nth(i).getAttribute('href');
       const target = Number(new URL(href, page.url()).searchParams.get('chapter'));
       expect(target, `Invalid navigation destination from chapter ${n}`).toBeGreaterThanOrEqual(1);
-      expect(target, `Invalid navigation destination from chapter ${n}`).toBeLessThanOrEqual(13);
+      expect(target, `Invalid navigation destination from chapter ${n}`).toBeLessThanOrEqual(14);
       expect(Math.abs(target - n), `Nonadjacent chapter link in chapter ${n}`).toBe(1);
     }
   }
@@ -518,7 +518,7 @@ test('All chapters: chapter navigation links resolve to existing chapter destina
 test('Mobile chapter footer links meet minimum 44px touch height in both themes', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   for (const theme of ['light', 'dark']) {
-    for (let n = 1; n <= 13; n++) {
+    for (let n = 1; n <= 14; n++) {
       await page.goto(chapter(n));
       await page.evaluate(value => document.documentElement.setAttribute('data-theme', value), theme);
       const links = page.locator('main > .chapter-bottom-nav a');
@@ -539,7 +539,7 @@ test('Mobile chapter footer links meet minimum 44px touch height in both themes'
 
 test('Mobile quizzes: radio answers remain inside viewport and labels are usable', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const n of [7, 8, 9, 10, 11, 12, 13]) {
+  for (const n of [7, 8, 9, 10, 11, 12, 13, 14]) {
     await page.goto(chapter(n));
     const audit = await page.evaluate(() => {
       const radios = [...document.querySelectorAll('main input[type="radio"]')];
@@ -612,10 +612,10 @@ test('Phone: chapter 8 kinship calculator and source quiz respond to touch', asy
 });
 
 
-test('Phone: chapters 10–13 assessments accept answers and show results', async ({ page }) => {
+test('Phone: chapters 10–14 assessments accept answers and show results', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  const feedbackIds = { 10: '#ch10Feedback', 11: '#ch11Feedback', 12: '#ch12Result', 13: '#ch13Result' };
-  for (const n of [10, 11, 12, 13]) {
+  const feedbackIds = { 10: '#ch10Feedback', 11: '#ch11Feedback', 12: '#ch12Result', 13: '#ch13Result', 14: '#ch14Result' };
+  for (const n of [10, 11, 12, 13, 14]) {
     await page.goto(chapter(n));
     const form = page.locator(`#ch${n}Quiz`);
     await expect(form).toBeVisible();
