@@ -2578,3 +2578,31 @@ body.chapter-focus .chapter-editorial-hero .chapter-editorial-primary,body.chapt
 }
 #chapter15 .ch15-two th{background:var(--soft,#f4efe6);color:var(--ink,#21242e);font-weight:800}
 :root[data-theme="dark"] #chapter15 .ch15-two th{background:#2c3139;color:#f1d19a}
+/* Chapter 15: keep reference tables as compact tables on phones instead of stacked cards */
+@media (max-width:600px){
+#chapter15 .study-responsive-table{display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;table-layout:auto;font-size:.82rem}
+#chapter15 .study-responsive-table thead{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:table-header-group}
+#chapter15 .study-responsive-table tbody{display:table-row-group}
+#chapter15 .study-responsive-table tbody tr{display:table-row;padding:0;border:0;border-radius:0}
+#chapter15 .ch12-table-scroll .study-responsive-table th,#chapter15 .ch12-table-scroll .study-responsive-table td{display:table-cell;min-width:0;padding:6px 5px;border-bottom:1px solid var(--line);white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.35}
+#chapter15 .study-responsive-table tbody td::before{content:none}
+#chapter15 .ch12-table-scroll .ch15-lords-table{font-size:.76rem}
+#chapter15 .ch12-table-scroll .ch15-lords-table th,#chapter15 .ch12-table-scroll .ch15-lords-table td{padding:6px 3px}
+#chapter15 .ch12-table-scroll .ch15-chart-table{min-width:540px!important;width:max-content!important;max-width:none!important}
+}
+#chapter15 .ch15-yrs{display:none}
+@media (max-width:600px){
+#chapter15 .ch15-lords-table .ch15-yrs{display:block;color:var(--muted);font-size:.9em;margin-top:2px}
+#chapter15 .ch15-lords-table th:nth-child(2),#chapter15 .ch15-lords-table td:nth-child(2){display:none}
+}
+@media (max-width:600px){
+#chapter15 .ch12-table-scroll .ch15-lords-table{font-size:.72rem}
+#chapter15 .ch12-table-scroll .ch15-lords-table th,#chapter15 .ch12-table-scroll .ch15-lords-table td{padding:6px 2px}
+#chapter15 .ch12-table-scroll{border-radius:10px}
+}
+@media (max-width:600px){
+#chapter15 .ch12-table-scroll table.study-responsive-table{font-size:.82rem!important}
+#chapter15 .ch12-table-scroll table.study-responsive-table :is(th,td){padding:6px 5px!important}
+#chapter15 .ch12-table-scroll table.ch15-lords-table{font-size:.76rem!important}
+#chapter15 .ch12-table-scroll table.ch15-lords-table :is(th,td){padding:6px 3px!important}
+}
