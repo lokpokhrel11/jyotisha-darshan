@@ -12,11 +12,11 @@ for (const id of ids) {
 }
 const cards = [...html.matchAll(/class="[^"]*\bchapter-card\b[^"]*"[^>]*data-chapter="(\d+)"/g)]
   .map(match => Number(match[1])).sort((a, b) => a - b);
-assert.deepEqual(cards, Array.from({length: 14}, (_, i) => i + 1), 'Expected one chapter card per chapter');
+assert.deepEqual(cards, Array.from({length: 15}, (_, i) => i + 1), 'Expected one chapter card per chapter');
 const block = js.match(/const exams=\[([\s\S]*?)\];/);
 assert(block, 'Assessment dashboard configuration missing');
 const entries = [...block[1].matchAll(/\{chapter:(\d+),[^}]*?total:(\d+),threshold:(\d+),anchor:'([^']+)'/g)];
-assert.equal(entries.length, 14, 'Expected exactly 14 assessment definitions');
+assert.equal(entries.length, 15, 'Expected exactly 15 assessment definitions');
 for (const [_, ch, total, target, anchor] of entries) {
   assert(seen.has(anchor), 'Missing assessment target for chapter ' + ch + ': #' + anchor);
   assert(Number(total) > 0 && Number(target) > 0 && Number(target) <= Number(total),
@@ -24,7 +24,7 @@ for (const [_, ch, total, target, anchor] of entries) {
   const storage = Number(ch) === 1 ? 'jd-chapter1-v05' : 'jyotisha-chapter' + ch + '-score';
   assert(js.includes(storage), 'Missing saved-score key for chapter ' + ch);
 }
-assert.deepEqual(entries.map(e => Number(e[1])), Array.from({length: 14}, (_, i) => i + 1),
+assert.deepEqual(entries.map(e => Number(e[1])), Array.from({length: 15}, (_, i) => i + 1),
   'Assessment chapters are missing or out of order');
 assert(html.includes('app.js?v='), 'Versioned application script reference missing');
 
@@ -42,4 +42,4 @@ const ch8Change = js.match(/form\.addEventListener\('change',e=>\{if\(!e\.target
 assert(ch8Change && ch8Change[0].includes("localStorage.removeItem('jyotisha-chapter8-score')"),
   'Chapter 8 must invalidate saved results when answers change');
 
-console.log('PASS: 14 chapter cards, 14 assessment targets, unique HTML IDs, valid score configuration.');
+console.log('PASS: 15 chapter cards, 15 assessment targets, unique HTML IDs, valid score configuration.');

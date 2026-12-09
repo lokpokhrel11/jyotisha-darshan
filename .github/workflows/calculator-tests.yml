@@ -54,6 +54,8 @@ jobs:
         run: node tests/chapter11-assessment.test.js
       - name: Validate Chapter 12 and 13 assessments
         run: node tests/chapter12-13-assessment.test.js
+      - name: Chapter 15 nakṣatra lab arithmetic
+        run: node tests/chapter15-nakshatra.test.js
       - name: Check English edition syntax
         run: node --check en/app.js && node --check en/home-tools.js && node --check en/district-sunrise.js
       - name: Run English quick-calculator tests
