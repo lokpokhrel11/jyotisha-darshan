@@ -3,6 +3,28 @@ import { test, expect } from '@playwright/test';
 const base = process.env.TEST_BASE_URL || 'https://lokpokhrel11.github.io/jyotisha-darshan/index.html';
 const chapter = (n) => `${base}?chapter=${n}&e2e=1`;
 
+// The weekly schedule (course-schedule.js) hides chapters that have not opened yet.
+// Content tests read every chapter, so they run in the schedule's preview mode.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('jd-schedule-preview', '1'));
+});
+
+test('Weekly schedule: chapters open by date', async ({ browser }) => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.clock.setFixedTime(new Date('2027-02-16T03:30:00Z')); // after chapter 3 opens (15 Feb, 7 pm Vancouver)
+  await page.goto(`${base}?e2e=1`);
+  await expect(page.locator('#weeklySchedule .sched-list li')).toHaveCount(15);
+  await expect(page.locator('#weeklySchedule li.is-open')).toHaveCount(3);
+  await expect(page.locator('.chapter-card.is-scheduled')).toHaveCount(12);
+  await page.goto(chapter(4));
+  await expect(page.locator('#sched-chapter-4.is-visible')).toBeVisible();
+  await expect(page.locator('#chapter4')).toBeHidden();
+  await page.goto(chapter(3));
+  await expect(page.locator('#chapter3')).toBeVisible();
+  await ctx.close();
+});
+
 test('Chapter 2: all 20 answers score, review and reset', async ({ page }) => {
   await page.goto(chapter(2));
   await page.getByRole('tab', { name: 'परीक्षा' }).click();

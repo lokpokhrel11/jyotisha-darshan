@@ -2623,3 +2623,29 @@ body.chapter-focus .chapter-editorial-hero .chapter-editorial-primary,body.chapt
 #sattva.research-band h2{color:#fff!important}
 #sattva.research-band .eyebrow{color:#D8B878!important}
 #sattva.research-band p{color:#E4E1D8!important}
+
+/* Weekly opening schedule (course-schedule.js) */
+.sched-hidden{display:none!important}
+.sched-locked-card{display:none}
+.sched-locked-card.is-visible{display:block;max-width:860px;margin:40px auto;padding:32px;border:1px solid var(--line,#e5d9c4);border-left:5px solid var(--gold,#b8893a);border-radius:14px;background:var(--paper,#fffaf0)}
+.sched-locked-card h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:6px 0 14px}
+.sched-locked-card p{font-size:1.05rem;line-height:1.7}
+.sched-focus-locked .chapter-editorial-hero,.sched-focus-locked .chapter-toc,.sched-focus-locked .learning-tabs,.sched-focus-locked .chapter-read-toggle{display:none!important}
+.chapter-card.is-scheduled{opacity:.62;border-style:dashed}
+.chapter-card.is-scheduled .chapter-link{font-weight:700}
+.chapter-card.is-scheduled .chapter-link::before{content:"⏳ "}
+.sched-panel{margin:8px 0 28px;padding:20px 22px;border:1px solid var(--line,#e5d9c4);border-radius:14px;background:var(--paper,#fffaf0)}
+.sched-intro{margin:0 0 14px;line-height:1.6}
+.sched-list{list-style:none;margin:0;padding:0}
+.sched-list li{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto auto;gap:6px 14px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line,#e5d9c4)}
+.sched-list .sched-n{font-weight:700;opacity:.7}
+.sched-list .sched-t{font-weight:600}
+.sched-list .sched-d{font-size:.92rem;opacity:.85}
+.sched-list .sched-s{font-size:.8rem;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.sched-list .is-open .sched-s{color:#2f6b45}
+.sched-list .is-waiting .sched-s{color:#8a6a2a}
+.sched-preview-tag{position:fixed;bottom:12px;left:12px;z-index:999;margin:0;padding:8px 12px;border-radius:8px;background:#17243F;color:#F3EEE2;font-size:.8rem}
+@media(max-width:640px){.sched-list li{grid-template-columns:2.2rem minmax(0,1fr)}.sched-list .sched-d,.sched-list .sched-s{grid-column:2;justify-self:start}}
+:root[data-theme="dark"] .sched-panel,:root[data-theme="dark"] .sched-locked-card.is-visible{background:#1d1a16;border-color:#3a342b}
+:root[data-theme="dark"] .sched-list .is-open .sched-s{color:#8fd0a6}
+:root[data-theme="dark"] .sched-list .is-waiting .sched-s{color:#e0c48a}

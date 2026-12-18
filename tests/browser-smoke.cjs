@@ -9,6 +9,7 @@ const base = process.env.SITE_URL || 'http://127.0.0.1:8765/index.html';
  try {
   for (const width of [390, 1280]) {
    const page = await browser.newPage({viewport:{width,height:844},deviceScaleFactor:1});
+   await page.addInitScript(() => localStorage.setItem('jd-schedule-preview', '1')); // see course-schedule.js
    const errors = [];
    try {
    page.on('pageerror', error => errors.push(error.message));
@@ -72,6 +73,7 @@ const base = process.env.SITE_URL || 'http://127.0.0.1:8765/index.html';
    } finally { await page.close(); }
   }
   const offlineContext = await browser.newContext();
+  await offlineContext.addInitScript(() => localStorage.setItem('jd-schedule-preview', '1'));
   try {
    const page = await offlineContext.newPage();
    await page.goto(base+'?chapter=7',{waitUntil:'domcontentloaded'});
